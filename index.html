@@ -1,0 +1,129 @@
+&lt;!DOCTYPE html>
+&lt;html lang="ar" dir="rtl" class="h-full"&gt;
+ &lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;حاسبة الشموع | شموع فيلا&lt;/title&gt;
+  
+  &lt;link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"&gt;
+  &lt;style&gt;
+    body {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      background-color: #F5F5DC; /* لون بيج فاتح */
+    }
+    .font-official {
+      font-family: 'Noto Kufi Arabic', sans-serif;
+    }
+    .input-field {
+      transition: all 0.3s ease;
+    }
+    .card-shadow {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    input[type="range"] {
+      direction: ltr;
+    }
+  &lt;/style&gt;
+ &lt;/head&gt;
+ &lt;body class="min-h-full py-8 px-4"&gt;
+  <div class="max-w-2xl mx-auto">
+    
+    <div class="text-center mb-8">
+     <div class="inline-flex items-center justify-center mb-4">
+      <img  alt="Vela Candle Logo" class="w-24 h-24 object-contain">
+     </div>
+     <p class="text-stone-500 font-bold tracking-widest text-xs mb-1">VELA CANDLE</p>
+     <h1 class="font-official text-3xl md:text-4xl font-bold text-stone-800 mb-2">حاسبة الشموع</h1>
+     <p class="text-stone-500 text-sm">أدخل سعة الوعاء لحساب المقادير المثالية لشمعتك</p>
+    </div>
+
+    <div class="bg-white rounded-3xl p-8 md:p-10 card-shadow border border-stone-200">
+     
+     <div class="mb-8">
+      <label for="jar-capacity" class="block text-stone-700 font-bold mb-3 text-sm">سعة الوعاء</label>
+      <div class="relative">
+       &lt;input type="number" id="jar-capacity" placeholder="أدخل السعة هنا..." min="0" step="0.1" class="input-field w-full bg-stone-50 border-2 border-stone-100 rounded-xl px-5 py-4 text-stone-800 text-xl font-medium focus:border-stone-400 focus:outline-none focus:ring-0 text-right"&gt;
+       <div class="absolute left-4 top-1/2 -translate-y-1/2">
+        &lt;select id="unit-select" class="bg-transparent text-stone-600 font-bold focus:outline-none cursor-pointer"&gt; 
+         <option value="g">جرام (g)</option>
+         <option value="ml">مل (ml)</option> 
+         <option value="oz">أونصة (oz)</option>
+        &lt;/select&gt;
+       </div>
+      </div>
+     </div>
+
+     <div class="mb-8">
+      <div class="flex justify-between items-center mb-3">
+        <label for="fragrance-load" class="text-stone-700 font-bold text-sm">نسبة الزيت العطري</label>
+        <span id="fragrance-percent" class="text-stone-800 font-bold text-lg">10%</span>
+      </div>
+      &lt;input type="range" id="fragrance-load" min="6" max="12" value="10" class="w-full h-2 bg-stone-100 rounded-full appearance-none cursor-pointer accent-stone-800"&gt;
+      <p class="text-stone-400 text-xs mt-3 italic text-center">"ننصح بأن تكون النسبة تتراوح من 7 إلى 9 بالمئة"</p>
+     </div>
+
+     <div class="relative my-8">
+      <div class="absolute inset-0 flex items-center">
+       <div class="w-full border-t border-stone-100"></div>
+      </div>
+      <div class="relative flex justify-center">
+       <span class="bg-white px-4 text-stone-400 text-xs tracking-widest font-official">النتائج الدقيقة</span>
+      </div>
+     </div>
+
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-stone-50 rounded-2xl p-5 border border-stone-100">
+       <p class="text-stone-500 text-xs font-bold mb-2">وزن الشمع</p>
+       <p id="wax-weight" class="text-3xl font-bold text-stone-800 font-official">0 <span class="text-sm text-stone-400">جم</span></p>
+      </div>
+
+      <div class="bg-stone-50 rounded-2xl p-5 border border-stone-100">
+       <p class="text-stone-500 text-xs font-bold mb-2">وزن العطر</p>
+       <p id="fragrance-oil" class="text-3xl font-bold text-stone-800 font-official">0 <span class="text-sm text-stone-400">جم</span></p>
+      </div>
+
+      <div class="bg-stone-50 rounded-2xl p-5 border border-stone-100">
+       <p class="text-stone-500 text-xs font-bold mb-2">الفتيل الموصى به</p>
+       <p id="wick-size" class="text-2xl font-bold text-stone-800 font-official">—</p>
+      </div>
+
+      <div class="bg-stone-800 rounded-2xl p-5 border border-stone-800">
+       <p class="text-stone-300 text-xs font-bold mb-2">الوزن الإجمالي</p>
+       <p id="total-weight" class="text-3xl font-bold text-white font-official">0 <span class="text-sm text-stone-400">جم</span></p>
+      </div>
+     </div>
+
+    </div>
+
+    <p class="text-center text-stone-400 text-xs mt-8">جميع الحقوق محفوظة  شموع فيلا | Vela Candle</p>
+   </div>
+  </div>
+
+   0) {
+        if (capacityInGrams &lt;= 100) wickSize = 'صغير (CD-6)';
+        else if (capacityInGrams &lt;= 200) wickSize = 'متوسط (CD-10)';
+        else if (capacityInGrams &lt;= 400) wickSize = 'كبير (CD-14)';
+        else wickSize = 'جامبو (CD-20)';
+      }
+
+      const label = unit === 'oz' ? 'oz' : 'جم';
+
+      document.getElementById('wax-weight') = `${waxWeight.toFixed(1)} &lt;span class="text-sm"&gt;${label}&lt;/span&gt;`;
+      document.getElementById('fragrance-oil') = `${fragranceOil.toFixed(1)} &lt;span class="text-sm"&gt;${label}&lt;/span&gt;`;
+      document.getElementById('wick-size').textContent = wickSize;
+      document.getElementById('total-weight') = `${capacityInGrams.toFixed(1)} &lt;span class="text-sm"&gt;${label}&lt;/span&gt;`;
+    }
+
+    function updateFragranceDisplay() {
+      const value = document.getElementById('fragrance-load').value;
+      document.getElementById('fragrance-percent').textContent = value + '%';
+      calculateCandle();
+    }
+
+    document.getElementById('jar-capacity').addEventListener('input', calculateCandle);
+    document.getElementById('unit-select').addEventListener('change', calculateCandle);
+    document.getElementById('fragrance-load').addEventListener('input', updateFragranceDisplay);
+  
+ &lt;/body&gt;
+&lt;/html&gt;
